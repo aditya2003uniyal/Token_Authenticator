@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Delete Account</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-zinc-900 flex justify-center items-center min-h-screen">
+
+    <div class="bg-zinc-800 p-8 rounded-xl w-full max-w-md text-center">
+
+        <h1 class="text-3xl font-bold text-red-500 mb-4">
+            Delete Account
+        </h1>
+
+        <p class="text-zinc-300 mb-6">
+            Are you sure you want to delete your account?
+            This action cannot be undone.
+        </p>
+
+        <form action="/deleteAccount" method="POST">
+
+            <button
+                type="submit"
+                class="bg-red-600 hover:bg-red-700 text-white px-6 py-3 rounded-lg"
+            >
+                Yes, Delete My Account
+            </button>
+
+        </form>
+
+        <a
+            href="/posts"
+            class="block mt-4 text-blue-400"
+        >
+            Cancel
+        </a>
+
+    </div>
+
+</body>
+</html>

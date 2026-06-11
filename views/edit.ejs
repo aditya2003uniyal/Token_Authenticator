@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Edit User</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-zinc-900 min-h-screen flex justify-center items-center">
+
+<form action="/update/<%= user._id %>"
+      method="POST"
+      class="bg-zinc-800 p-8 rounded-xl w-[500px] space-y-4">
+
+    <h1 class="text-3xl text-white">Edit User</h1>
+
+    <input type="text"
+           name="username"
+           value="<%= user.username %>"
+           class="w-full p-3 rounded bg-zinc-700 text-white">
+
+    <input type="text"
+           name="name"
+           value="<%= user.name %>"
+           class="w-full p-3 rounded bg-zinc-700 text-white">
+
+    <input type="number"
+           name="age"
+           value="<%= user.age %>"
+           class="w-full p-3 rounded bg-zinc-700 text-white">
+
+    <input type="email"
+           name="email"
+           value="<%= user.email %>"
+           class="w-full p-3 rounded bg-zinc-700 text-white">
+
+    <button class="w-full bg-green-600 text-white p-3 rounded">
+        Update User
+    </button>
+
+</form>
+
+</body>
+</html>

@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>All Posts</title>
+
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+
+<body class="bg-zinc-900 min-h-screen p-10">
+
+    <div class="max-w-4xl mx-auto">
+
+        <!-- Header -->
+        <div class="flex justify-between items-center mb-8">
+
+            <div>
+                <h1 class="text-3xl font-bold text-white">
+                    Welcome <%= currentUser.username %>
+                </h1>
+
+                <p class="text-zinc-400">
+                    Logged In User
+                </p>
+            </div>
+
+            <div class="flex gap-4">
+
+                <a
+                    href="/createPost"
+                    class="bg-blue-600 px-4 py-2 rounded text-white"
+                >
+                    Create Post
+                </a>
+
+                <a
+                    href="/logout"
+                    class="bg-red-600 px-4 py-2 rounded text-white"
+                >
+                    Logout
+                </a>
+
+            </div>
+
+        </div>
+
+        <!-- Posts -->
+
+        <% if(posts.length === 0){ %>
+
+            <div class="bg-zinc-800 p-6 rounded-lg">
+                <p class="text-zinc-400 text-center">
+                    No posts available.
+                </p>
+            </div>
+
+        <% } %>
+
+        <% posts.forEach(post => { %>
+
+            <div class="bg-zinc-800 p-6 rounded-lg mb-6">
+
+                <h2 class="text-2xl font-bold text-white mb-2">
+                    <%= post.title || "Untitled Post" %>
+                </h2>
+
+                <p class="text-zinc-300 mb-4">
+                    <%= post.content %>
+                </p>
+
+                <div class="flex justify-between items-center">
+
+                    <div>
+
+                        <p class="text-green-400">
+                            Created By:
+                            <%= post.user.username %>
+                        </p>
+
+                        <p class="text-zinc-500 text-sm">
+                            Post ID:
+                            <%= post._id %>
+                        </p>
+
+                    </div>
+
+                    <div class="flex gap-4 items-center">
+
+                        <a
+                            href="/like/<%= post._id %>"
+                            class="text-blue-400"
+                        >
+                            ❤️ <%= post.likes ? post.likes.length : 0 %>
+                        </a>
+
+                        <% if(post.user._id.toString() === currentUser._id.toString()) { %>
+
+                            <a
+                                href="/deletePost/<%= post._id %>"
+                                class="bg-red-600 px-3 py-2 rounded text-white"
+                            >
+                                Delete
+                            </a>
+
+                        <% } %>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        <% }) %>
+
+        <a
+    href="/delete"
+    class="bg-red-600 text-white px-4 py-2 rounded"
+>
+    Delete Account
+</a>
+
+    </div>
+
+</body>
+</html>
